@@ -10,7 +10,9 @@ BOFS = \
 	suidscan \
 	capsdump \
 	nsdetect \
-	sshagent
+	sshagent \
+	ssh-list \
+	cron-list
 
 .PHONY: all clean
 

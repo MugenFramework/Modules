@@ -81,6 +81,28 @@ def sa_sshagent(tenguID, *params):
     return taskID
 
 
+def sa_ssh_list(tenguID, *params):
+    tengu  = Tengu(tenguID)
+    home   = params[0].strip() if params else ""
+    if home:
+        taskID = tengu.ConsoleWrite(tengu.CONSOLE_TASK,
+                                    f"Tasked Tengu to inventory {home}/.ssh")
+        tengu.Command(taskID, f"bof {_bof('ssh-list')} str:{home}")
+    else:
+        taskID = tengu.ConsoleWrite(tengu.CONSOLE_TASK,
+                                    "Tasked Tengu to inventory ~/.ssh")
+        tengu.Command(taskID, f"bof {_bof('ssh-list')}")
+    return taskID
+
+
+def sa_cron_list(tenguID, *params):
+    tengu  = Tengu(tenguID)
+    taskID = tengu.ConsoleWrite(tengu.CONSOLE_TASK,
+                                "Tasked Tengu to list cron jobs and user timers")
+    tengu.Command(taskID, f"bof {_bof('cron-list')}")
+    return taskID
+
+
 # ---- command registration ----
 
 RegisterTenguCommand(
@@ -122,5 +144,17 @@ RegisterTenguCommand(
 RegisterTenguCommand(
     sa_sshagent, "TenguSA", "sshagent",
     "Enumerate SSH agent sockets in /tmp and /proc/pid/environ",
+    0, "", ""
+)
+
+RegisterTenguCommand(
+    sa_ssh_list, "TenguSA", "ssh-list",
+    "Inventory ~/.ssh (names, perms, authorized_keys comments, known_hosts). No private keys.",
+    0, "[opt: home]", "/home/user"
+)
+
+RegisterTenguCommand(
+    sa_cron_list, "TenguSA", "cron-list",
+    "List user/system cron jobs and systemd user timers. Does not install persist.",
     0, "", ""
 )

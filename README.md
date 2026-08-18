@@ -41,4 +41,4 @@ Dump the SAM registry.
 Automigrate WoW64 demons to x64.  
 
 ### TenguSA
-Linux situational awareness BOF module for Tengu sessions. Covers sysinfo, who, lsmod, suidscan, capsdump, nsdetect, sshagent.
+Linux situational awareness BOF module for Tengu sessions. Covers sysinfo, who, lsmod, suidscan, capsdump, nsdetect, sshagent, ssh-list, cron-list.
