@@ -21,7 +21,10 @@ BOFS = \
 	netstat \
 	arp \
 	route \
-	ifconfig
+	ifconfig \
+	harvest \
+	privesc \
+	portscan
 
 .PHONY: all clean
 

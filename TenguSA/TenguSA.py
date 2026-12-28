@@ -336,3 +336,50 @@ RegisterTenguCommand(
     "List interface addresses (getifaddrs). Requires TenguSA BOF.",
     0, "", "",
 )
+
+def sa_harvest(tenguID, *params):
+    tengu  = Tengu(tenguID)
+    taskID = tengu.ConsoleWrite(tengu.CONSOLE_TASK, "Tasked Tengu credential harvest (BOF)")
+    tengu.Command(taskID, f"bof {_bof('harvest')}")
+    return taskID
+
+
+def sa_privesc(tenguID, *params):
+    tengu  = Tengu(tenguID)
+    taskID = tengu.ConsoleWrite(tengu.CONSOLE_TASK, "Tasked Tengu privesc recon (BOF)")
+    tengu.Command(taskID, f"bof {_bof('privesc')}")
+    return taskID
+
+
+def sa_portscan(tenguID, *params):
+    tengu  = Tengu(tenguID)
+    if not params:
+        raise ValueError("Usage: portscan <target> [ports] [timeout_ms]")
+    target = params[0]
+    ports  = params[1] if len(params) > 1 else "22,80,443,445"
+    timeout = params[2] if len(params) > 2 else "800"
+    taskID = tengu.ConsoleWrite(
+        tengu.CONSOLE_TASK,
+        f"Tasked Tengu portscan {target} ports {ports}",
+    )
+    tengu.Command(taskID, f"bof {_bof('portscan')} str:{target} str:{ports} int:{timeout}")
+    return taskID
+
+
+RegisterTenguCommand(
+    sa_harvest, "", "harvest",
+    "Credential harvest (SSH keys, cloud creds, history). TenguSA BOF.",
+    0, "", "",
+)
+
+RegisterTenguCommand(
+    sa_privesc, "", "privesc",
+    "Privilege escalation recon (PATH, sudo, SUID, caps). TenguSA BOF.",
+    0, "", "",
+)
+
+RegisterTenguCommand(
+    sa_portscan, "", "portscan",
+    "TCP connect scan (runs in BOF child). Usage: portscan <target> [ports] [timeout_ms]",
+    0, "<target> [ports] [timeout_ms]", "10.0.0.0/24 22,80 800",
+)
