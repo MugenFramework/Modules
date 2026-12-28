@@ -1,58 +1,69 @@
 # Modules
-Python command packs and BOFs for Mugen (Havoc-compatible layout).
 
-## Layout (v0.3+)
+Python command packs and BOFs for Mugen (Havoc-compatible APIs).
 
-Agent-partitioned tree for auto-load from the Qt client (`MUGEN_MODULES` or `~/.mugen/modules`):
+## Layout (canonical)
+
+All operator packs live under **`demon/`** (Windows / Demon sessions) or **`tengu/`** (Linux / Tengu sessions). Shared authoring helpers live under **`shared/`**.
 
 ```text
-demon/situational-awareness/   → Windows SA BOFs (legacy top-level SituationalAwareness/)
-tengu/situational-awareness/ → Linux SA BOFs (legacy TenguSA/)
-shared/Template/               → module authoring template
+demon/
+  situational-awareness/   Windows SA BOFs (TrustedSec CS-SA submodule + wrappers)
+  remote-ops/
+  nanodump/
+  nanorobeus/
+  …                        see demon/* for the full set
+
+tengu/
+  situational-awareness/   Linux ELF BOFs (TenguSA: sysinfo, harvest, portscan, …)
+
+shared/
+  template/                module authoring template (legacy Havoc Template)
 ```
 
-Legacy top-level folders remain for compatibility; prefer loading scripts from the `demon/` / `tengu/` paths.
+Set **`MUGEN_MODULES`** to this repository root (or copy/symlink into `~/.mugen/modules`). The Mugen Qt client auto-loads:
 
-Set `MUGEN_MODULES` to this repo root to load `demon/*/*.py` and `tengu/*/*.py` at client startup.
+- `demon/<pack>/*.py`
+- `tengu/<pack>/*.py`
 
-### Powerpick
-Powerpick implementation for the Havoc Framework.
+Flat `*.py` at the repo root is no longer used.
 
-### InvokeAssembly
-InvokeAssembly implementation for the Havoc Framework.
+## Build
 
-### Template
-This is the base template for the modules. You can use this to write your own modules for the Havoc Framework.
+From the repo root (builds every pack with a makefile):
 
-### SituationalAwareness
-A bunch of Situational Awareness beacon object files. From [Situational Awareness BOF](https://github.com/trustedsec/CS-Situational-Awareness-BOF)
+```bash
+make
+```
 
-### RemoteOps
-A bunch of Remote Operation beacon object files. From [Remote Operations BOF](https://github.com/trustedsec/CS-Remote-OPs-BOF)
+Individual pack:
 
-### Domaininfo
-A BOF tool to enumerate domain information using Active Directory Domain Services.
-Full credit goes to [Cneelis](https://twitter.com/Cneelis). Bof is from his [C2-Tool-Collection](https://github.com/outflanknl/C2-Tool-Collection)
+```bash
+make -C tengu/situational-awareness
+```
 
-### Jump-exec psexec
-A BOF to lateral move using the psexec technique. 
+## Pack index (demon)
 
-### Jump-exec scshell
-A BOF to lateral move using the scshell technique. 
-This technique relies on ChangeServiceConfigA to run commands (this case our service executable)
-This BOF is based on [Mr-Un1k0d3r's](https://twitter.com/MrUn1k0d3r) [SCShell](https://github.com/Mr-Un1k0d3r/SCShell/tree/master/CS-BOF)
+| Pack | Role |
+|------|------|
+| `bofbelt` | Curated BOF bundles |
+| `delegation` | LDAP delegation / SPN / ASREP |
+| `domaininfo` | Domain enumeration |
+| `invoke-assembly` | .NET in-process |
+| `jump-exec` | Lateral (psexec, scshell, …) |
+| `migrate` | WoW64 migrate |
+| `mimidrv` | Driver-assisted ops |
+| `nanodump` | LSASS dump variants |
+| `nanorobeus` | Kerberos |
+| `noconsolation` | Fork & run BOF host |
+| `packer` | Payload packer helpers |
+| `powerpick` | PowerShell pick |
+| `remote-ops` | Remote operation BOFs |
+| `samdump` | SAM hive dump |
+| `situational-awareness` | SA BOF collection |
 
-### nanorobeus
-Kerberos implementation for the Havoc Framework.  
+## Pack index (tengu)
 
-### Delegation
-Find delegation settings, users with SPNs and ASREP using LDAP.  
-
-### SamDump
-Dump the SAM registry.  
-
-### Migrate
-Automigrate WoW64 demons to x64.  
-
-### TenguSA
-Linux situational awareness BOF module for Tengu sessions. Covers sysinfo, who, lsmod, suidscan, capsdump, nsdetect, sshagent, ssh-list, cron-list.
+| Pack | Role |
+|------|------|
+| `situational-awareness` | Linux SA, persist helpers, cred harvest, portscan BOFs |
