@@ -12,7 +12,16 @@ BOFS = \
 	nsdetect \
 	sshagent \
 	ssh-list \
-	cron-list
+	ssh-spray \
+	cron-list \
+	persist-ldpreload \
+	persist-profiled \
+	persist-xdg \
+	escape-vectors \
+	netstat \
+	arp \
+	route \
+	ifconfig
 
 .PHONY: all clean
 
