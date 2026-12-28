@@ -1,5 +1,19 @@
 # Modules
-Modules used by the Havoc Framework.
+Python command packs and BOFs for Mugen (Havoc-compatible layout).
+
+## Layout (v0.3+)
+
+Agent-partitioned tree for auto-load from the Qt client (`MUGEN_MODULES` or `~/.mugen/modules`):
+
+```text
+demon/situational-awareness/   → Windows SA BOFs (legacy top-level SituationalAwareness/)
+tengu/situational-awareness/ → Linux SA BOFs (legacy TenguSA/)
+shared/Template/               → module authoring template
+```
+
+Legacy top-level folders remain for compatibility; prefer loading scripts from the `demon/` / `tengu/` paths.
+
+Set `MUGEN_MODULES` to this repo root to load `demon/*/*.py` and `tengu/*/*.py` at client startup.
 
 ### Powerpick
 Powerpick implementation for the Havoc Framework.

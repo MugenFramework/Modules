@@ -1455,7 +1455,7 @@ RegisterCommand( netstat, "", "netstat", "List listening and connected ipv4 udp 
 RegisterCommand( resources, "", "resources", "list available memory and space on the primary disk drive", 0, "", "" )
 RegisterCommand( routeprint, "", "routeprint", "prints ipv4 routes on the machine", 0, "", "" )
 RegisterCommand( uptime, "", "uptime", "lists system boot time", 0, "", "" )
-RegisterCommand( whoami, "", "whoami", "get the info from whoami /all without starting cmd.exe", 0, "", "" )
+RegisterCommand( whoami, "", "whoami-all", "whoami /all via BOF without cmd.exe (core built-in whoami is leaner)", 0, "", "" )
 RegisterCommand( windowlist, "", "windowlist", "list windows visible on the users desktop", 0, "[opt:all]", "" )
 RegisterCommand( reg_query, "", "reg_query", "Query a registry value or enumerate a single key", 0, "[opt:hostname] [hive] [path] [opt: value to query]", "HKLM SYSTEM\\CurrentControlSet\\Control\\Lsa RunAsPPL" )
 RegisterCommand( reg_query_recursive, "", "reg_query_recursive", "Recursively enumerate a key starting at path", 0, "[opt:hostname] [hive] [path]", "HKLM SYSTEM\\CurrentControlSet\\Control\\Lsa" )
